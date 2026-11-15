@@ -42,12 +42,31 @@ def extract_fcf_history(
     n_years: int = 5,
 ) -> FcHistory:
     """
-    FCF = FreeCashFlow (preferred) or OperatingCashFlow − CapEx.
+    FCF = FreeCashFlow (preferred) or OperatingCashFlow - CapEx.
+
+    NOT CURRENTLY CALLED. No module in the pipeline imports this one: the
+    growth estimator in auto_assumptions.py derives g0 from revenue CAGRs
+    alone and never touches historical free cash flow. The row-matching defect
+    fixed above therefore had no effect on any published result, and the
+    thesis should not describe historical FCFF as an input to the growth
+    estimate.
     FCFF ≈ FCF + InterestPaid × (1 − T).
     """
-    fcf_row = _pick_row(cashflow, ["FreeCashFlow"])
-    cfo_row = _pick_row(cashflow, ["OperatingCashFlow", "CashFlowFromContinuingOperatingActivities"])
-    capex_row = _pick_row(cashflow, ["CapitalExpenditure", "PurchaseOfPPE"])
+    # Both spellings. yfinance returns spaced labels ("Free Cash Flow",
+    # "Capital Expenditure"); the unspaced forms are kept for other providers
+    # and for older cached frames. Matching only the unspaced forms meant this
+    # module raised on every real statement, which went unnoticed because
+    # nothing in the pipeline calls it.
+    fcf_row = _pick_row(cashflow, ["Free Cash Flow", "FreeCashFlow"])
+    cfo_row = _pick_row(cashflow, [
+        "Operating Cash Flow", "OperatingCashFlow",
+        "Cash Flow From Continuing Operating Activities",
+        "CashFlowFromContinuingOperatingActivities",
+    ])
+    capex_row = _pick_row(cashflow, [
+        "Capital Expenditure", "CapitalExpenditure",
+        "Capital Expenditures", "Purchase Of PPE", "PurchaseOfPPE",
+    ])
     interest_paid_row = _pick_row(cashflow, ["InterestPaidSupplementalData"])
 
     if cfo_row is None or capex_row is None:
@@ -55,7 +74,19 @@ def extract_fcf_history(
 
     cfo_series = cfo_row.iloc[:n_years]
     capex_series = capex_row.iloc[:n_years]
-    fcf_series = fcf_row.iloc[:n_years] if fcf_row is not None else cfo_series - capex_series
+    # Yahoo reports capital expenditure as a negative cash effect, so the
+    # fallback ADDS the signed series rather than subtracting it. Writing
+    # `cfo - capex` against a signed outflow adds the spend back instead of
+    # removing it, and produces an FCF above operating cash flow.
+    #
+    # This helper feeds the historical growth estimator, not the operating
+    # model. Neither the vendor FreeCashFlow line nor CFO minus capital
+    # expenditure is the unlevered FCFF the NOPAT-based valuation computes:
+    # both are after interest and neither adds back the tax shield. It is used
+    # here only as a growth series, and should not be substituted for the
+    # model's own cash-flow definition.
+    fcf_series = (fcf_row.iloc[:n_years] if fcf_row is not None
+                  else cfo_series + capex_series.apply(lambda v: -abs(v)))
 
     years = [str(c) for c in fcf_series.index]
 

@@ -1,7 +1,5 @@
-from __future__ import annotations
-
 from dataclasses import dataclass
-from typing import List
+from typing import List, Optional
 
 
 @dataclass(frozen=True)
@@ -36,3 +34,9 @@ class DcfResult:
     intrinsic_price_per_share: float
     pv_of_explicit_period: float
     pv_of_terminal_value: float
+    # Share of enterprise value attributable to the terminal value. A high
+    # share (> ~75%) signals that the valuation rests mainly on the perpetuity
+    # assumptions rather than on the explicit forecast — a standard diagnostic.
+    terminal_value_share: Optional[float] = None
+    # "mid_year" or "year_end" — the discounting convention applied.
+    discounting_convention: str = "year_end"
