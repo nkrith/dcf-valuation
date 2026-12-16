@@ -1,0 +1,31 @@
+,coefficient,share_nonzero,share_same_sign
+wacc,0.7117310893595051,1.0,1.0
+start_growth,-0.5642227291280549,1.0,1.0
+tv_share,0.5631948902042873,1.0,1.0
+sector_Utilities,0.18237225575355717,0.96,0.96
+reinvestment_rate,0.1621008119740353,0.76,0.76
+cost_of_debt,0.13952654208861606,1.0,1.0
+beta_levered,-0.1317462269353972,0.92,0.88
+sector_Consumer Cyclical,-0.11549745295546895,0.96,0.96
+roic,-0.08876495485431843,1.0,1.0
+sector_Consumer Defensive,0.072835599084571,0.76,0.76
+tax_rate,-0.052140084022507104,0.92,0.92
+sales_to_capital,-0.04374212325770001,1.0,1.0
+sector_Industrials,0.031069886740677382,0.56,0.56
+forecast_years,0.021172678488826556,0.84,0.72
+interest_coverage,0.005018642026536147,0.68,0.56
+sector_Energy,-0.0008118616085047785,0.52,0.52
+rating_rank,-0.0,0.32,
+de_ratio,-0.0,0.8,
+beta_unlevered,0.0,0.08,
+sector_Basic Materials,0.0,0.0,
+sector_Financial Services,0.0,0.2,
+sector_Communication Services,-0.0,0.44,
+sector_Healthcare,-0.0,0.6,
+sector_Technology,0.0,0.08,
+sector_unknown,-0.0,0.0,
+s2c_basis_firm,-0.0,0.16,
+s2c_basis_firm_unanchored,-0.0,0.0,
+s2c_basis_industry,0.0,0.28,
+roic_basis_margin_band,-0.0,0.0,
+roic_basis_measured,0.0,0.0,

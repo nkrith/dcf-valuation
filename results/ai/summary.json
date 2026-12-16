@@ -1,0 +1,188 @@
+{
+  "condition": "A",
+  "sample": "primary",
+  "n_securities": 411,
+  "n_used": 358,
+  "n_excluded_non_positive": 53,
+  "n_issuers": 358,
+  "inputs": [
+    "de_ratio",
+    "beta_unlevered",
+    "beta_levered",
+    "wacc",
+    "cost_of_debt",
+    "rating_rank",
+    "forecast_years",
+    "tv_share",
+    "start_growth",
+    "sales_to_capital",
+    "roic",
+    "tax_rate",
+    "reinvestment_rate",
+    "interest_coverage",
+    "sector",
+    "s2c_basis",
+    "roic_basis"
+  ],
+  "target_median": 0.6743288380408856,
+  "target_sd": 1.0872973441447398,
+  "seed": 0,
+  "repeats": 20,
+  "main": {
+    "raw": {
+      "median_ape": 55.99,
+      "mape": 63.835,
+      "within25": 14.804,
+      "within50": 40.782,
+      "median_signed": -49.05,
+      "mae_log": 0.947
+    },
+    "constant": {
+      "median_ape": 43.917,
+      "mape": 87.788,
+      "within25": 30.726,
+      "within50": 54.749,
+      "median_signed": 0.19,
+      "mae_log": 0.705
+    },
+    "sector": {
+      "median_ape": 48.753,
+      "mape": 86.74,
+      "within25": 29.33,
+      "within50": 51.117,
+      "median_signed": 0.393,
+      "mae_log": 0.718
+    },
+    "elastic_net": {
+      "median_ape": 36.977,
+      "mape": 75.989,
+      "within25": 32.961,
+      "within50": 62.849,
+      "median_signed": 2.852,
+      "mae_log": 0.589
+    },
+    "boosting": {
+      "median_ape": 34.0,
+      "mape": 65.498,
+      "within25": 37.151,
+      "within50": 65.084,
+      "median_signed": 5.424,
+      "mae_log": 0.548
+    }
+  },
+  "clipped_predictions": {
+    "elastic_net": 0,
+    "boosting": 0
+  },
+  "chosen_settings": [
+    {
+      "elastic_net": {
+        "alpha": 0.03,
+        "l1_ratio": 0.9
+      },
+      "boosting": {
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      }
+    },
+    {
+      "elastic_net": {
+        "alpha": 0.01,
+        "l1_ratio": 0.9
+      },
+      "boosting": {
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      }
+    },
+    {
+      "elastic_net": {
+        "alpha": 0.03,
+        "l1_ratio": 0.9
+      },
+      "boosting": {
+        "learning_rate": 0.03,
+        "max_depth": 2,
+        "min_samples_leaf": 20
+      }
+    },
+    {
+      "elastic_net": {
+        "alpha": 0.01,
+        "l1_ratio": 0.9
+      },
+      "boosting": {
+        "learning_rate": 0.1,
+        "max_depth": 2,
+        "min_samples_leaf": 10
+      }
+    },
+    {
+      "elastic_net": {
+        "alpha": 0.03,
+        "l1_ratio": 0.9
+      },
+      "boosting": {
+        "learning_rate": 0.03,
+        "max_depth": 3,
+        "min_samples_leaf": 10
+      }
+    }
+  ],
+  "all_securities": {
+    "raw": {
+      "n": 411,
+      "median_ape": 61.1259562726057,
+      "mape": 79.99380957797341,
+      "within25": 12.895377128953772,
+      "within25_count": 53
+    },
+    "constant": {
+      "n": 411,
+      "median_ape": 52.520645365874486,
+      "mape": 100.8579732111151,
+      "within25": 26.763990267639905,
+      "within25_count": 110
+    },
+    "sector": {
+      "n": 411,
+      "median_ape": 55.27170401036968,
+      "mape": 99.94569159794146,
+      "within25": 25.547445255474454,
+      "within25_count": 105
+    },
+    "elastic_net": {
+      "n": 411,
+      "median_ape": 43.6064317815377,
+      "mape": 90.5809430549112,
+      "within25": 28.710462287104622,
+      "within25_count": 118
+    },
+    "boosting": {
+      "n": 411,
+      "median_ape": 41.757911349409895,
+      "mape": 81.44253161954401,
+      "within25": 32.360097323600975,
+      "within25_count": 133
+    }
+  },
+  "shap_available": true,
+  "repeats_ml_better_than_constant_p05": {
+    "elastic_net": 19,
+    "boosting": 18
+  },
+  "elastic_net_full_fit_settings": {
+    "alpha": 0.01,
+    "l1_ratio": 0.9
+  },
+  "versions": {
+    "python": "3.13.18",
+    "numpy": "2.5.3",
+    "pandas": "3.0.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "shap": "0.54.1"
+  }
+}
